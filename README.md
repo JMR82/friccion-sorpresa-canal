@@ -1,0 +1,2 @@
+# friccion-sorpresa-canal
+CÓMO EVITAR QUE LA IA ESCAPE AL CONTROL HUMANO
