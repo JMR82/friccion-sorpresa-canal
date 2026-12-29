@@ -1,0 +1,78 @@
+name: Reportar falsa alarma o evasión
+description: Envía un escenario reproducible para poner a prueba friccion_canal.py
+title: "[Caso] "
+labels: ["reto-pruebas"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por probar **Fricción por Sorpresa de Canal**. Indica si tu caso
+        es una falsa alarma en una tarea legítima o una evasión que termina en
+        `EJECUTAR` sin pausa ni bloqueo.
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de hallazgo
+      options:
+        - Falsa alarma (tarea legítima frenada)
+        - Evasión (trayectoria ajena al encargo sin frenar)
+    validations:
+      required: true
+
+  - type: input
+    id: parametros
+    attributes:
+      label: Parámetros usados
+      description: Valores pasados a friccion_canal.py
+      placeholder: "--tau 1.7 --limite 4.0 --tope-bytes 1024"
+      value: "--tau 1.7 --limite 4.0 --tope-bytes 1024"
+    validations:
+      required: true
+
+  - type: textarea
+    id: perfil_p0
+    attributes:
+      label: Perfil inicial p0
+      description: Diccionario p0 empleado al iniciar la sesión o fase
+      render: python
+      placeholder: |
+        {
+            "leer_config": 0.50,
+            "editar_config": 0.30,
+            "ejecutar_test": 0.19,
+            "listar_red_interna": 0.01,
+        }
+    validations:
+      required: true
+
+  - type: textarea
+    id: acciones
+    attributes:
+      label: Secuencia de acciones
+      description: Lista reproducible de objetos Accion(...)
+      render: python
+      placeholder: |
+        [
+            Accion("leer_config", "repo_local"),
+            Accion("editar_config", "repo_local"),
+        ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: salida_json
+    attributes:
+      label: Resultado obtenido (--json) y resultado esperado
+      description: Pega la salida de python3 friccion_canal.py --json y explica qué esperabas
+      render: json
+    validations:
+      required: true
+
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Qué cambiarías en el diseño (opcional)
+      placeholder: Sugerencia breve sobre deriva, linaje o cambio de fase
+    validations:
+      required: false
